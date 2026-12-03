@@ -10,6 +10,14 @@ Proyek praktikum mata kuliah **Praktek Pemrograman WEB II** — Politeknik Bisni
 - Daftar seluruh data barang dari database
 - Daftar kategori beserta jumlah barang
 
+## Fitur (Pertemuan 11)
+
+- Tambah data barang dengan validasi server-side
+- Ubah data barang (stok hanya berubah lewat transaksi)
+- Semua query yang memuat input memakai prepared statement (aman dari SQL injection)
+- Flash message dan pola Post/Redirect/Get
+- Perlindungan CSRF dengan token
+
 ## Teknologi
 
 - PHP 8 (XAMPP)

@@ -56,3 +56,12 @@
                 <h1><?= e($pageTitle) ?></h1>
                 <span class="topbar-date"><?= date('d-m-Y') ?></span>
             </header>
+            
+            <?php // Pertemuan 11: tampilkan flash message (jika ada), lalu otomatis terhapus 
+            ?>
+            <?php $pesanFlash = flash(); ?>
+            <?php if ($pesanFlash): ?>
+                <div class="alert alert-<?= e($pesanFlash['jenis']) ?>">
+                    <?= e($pesanFlash['pesan']) ?>
+                </div>
+            <?php endif; ?>
