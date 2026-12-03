@@ -24,6 +24,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="card-header">
         <h2>Daftar Kategori</h2>
         <span class="badge badge-info"><?= count($daftarKategori) ?> kategori</span>
+        <a href="<?= BASE_URL ?>/kategori/tambah.php" class="btn btn-primary btn-sm">+ Tambah Kategori</a>
     </div>
 
     <div class="table-wrap">
@@ -34,21 +35,25 @@ require __DIR__ . '/../includes/header.php';
                     <th>Nama Kategori</th>
                     <th class="text-right">Jumlah Jenis Barang</th>
                     <th class="text-right">Total Stok</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
-            <?php if (count($daftarKategori) === 0): ?>
-                <tr><td colspan="4" class="empty">Belum ada data kategori.</td></tr>
-            <?php endif; ?>
+                <?php if (count($daftarKategori) === 0): ?>
+                    <tr>
+                        <td colspan="5" class="empty">Belum ada data kategori.</td>
+                    </tr>
+                <?php endif; ?>
 
-            <?php foreach ($daftarKategori as $i => $k): ?>
-                <tr>
-                    <td><?= $i + 1 ?></td>
-                    <td><?= e($k['nama_kategori']) ?></td>
-                    <td class="text-right"><?= angka($k['jumlah_barang']) ?></td>
-                    <td class="text-right"><?= angka($k['total_stok']) ?></td>
-                </tr>
-            <?php endforeach; ?>
+                <?php foreach ($daftarKategori as $i => $k): ?>
+                    <tr>
+                        <td><?= $i + 1 ?></td>
+                        <td><?= e($k['nama_kategori']) ?></td>
+                        <td class="text-right"><?= angka($k['jumlah_barang']) ?></td>
+                        <td class="text-right"><?= angka($k['total_stok']) ?></td>
+                        <td><a href="<?= BASE_URL ?>/kategori/edit.php?id=<?= $k['id'] ?>" class="btn btn-warning btn-sm">✏️ Ubah</a></td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>
